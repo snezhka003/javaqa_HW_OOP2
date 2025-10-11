@@ -1,3 +1,5 @@
+[![Java CI with Maven](https://github.com/snezhka003/javaqa_HW_OOP2/actions/workflows/maven.yml/badge.svg?branch=main)](https://github.com/snezhka003/javaqa_HW_OOP2/actions/workflows/maven.yml)
+
 ## Задание 1 — обязательное
 
 В рамках проекта по созданию «Умного дома» у нас появился очень важный клиент, который хочет кастомную доработку: он очень любит радио, поэтому нам нужно научиться управлять радио.
