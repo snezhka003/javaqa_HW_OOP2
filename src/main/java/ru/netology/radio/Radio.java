@@ -2,6 +2,7 @@ package ru.netology.radio;
 
 public class Radio {
     private int currentStation;
+    private int currentVolume;
 
     public int getCurrentStation() {
         return currentStation;
@@ -32,8 +33,6 @@ public class Radio {
             currentStation -= 1;
         }
     }
-
-    private int currentVolume;
 
     public int getCurrentVolume() {
         return currentVolume;
