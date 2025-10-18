@@ -17,7 +17,7 @@ public class RadioTest {
             "9,9",
             "10,0"
     })
-    public void shouldSetCurrentStation(int currentStation, int expected) {
+    public void shouldSetCurrentStationWithDefoultCountStation(int currentStation, int expected) {
         Radio radio = new Radio();
 
         radio.setCurrentStation(currentStation);
@@ -27,8 +27,28 @@ public class RadioTest {
         Assertions.assertEquals(expected, actual);
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "17,17",
+            "-1,0",
+            "0,0",
+            "1,1",
+            "28,28",
+            "29,29",
+            "30,0"
+    })
+    public void shouldSetCurrentStation(int currentStation, int expected) {
+        Radio radio = new Radio(30);
+
+        radio.setCurrentStation(currentStation);
+
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
     @Test
-    public void setToNextStationIfCurrentIsNot9() {
+    public void setToNextStationIfCurrentIsNotDefoultMax() {
         Radio radio = new Radio();
         radio.setCurrentStation(7);
 
@@ -41,20 +61,46 @@ public class RadioTest {
     }
 
     @Test
-    public void setToNextStationIfCurrentIs9() {
-        Radio radio = new Radio();
-        radio.setCurrentStation(9);
+    public void setToNextStationIfCurrentIsNotMax() {
+        Radio radio = new Radio(28);
+        radio.setCurrentStation(15);
 
         radio.setToNextStation();
 
-        int expected = 0;
+        int expected = 16;
         int actual = radio.getCurrentStation();
 
         Assertions.assertEquals(expected, actual);
     }
 
     @Test
-    public void setToPrevStationIfCurrentIsNot0() {
+    public void setToNextStationIfCurrentIsDefoultMax() {
+        Radio radio = new Radio();
+        radio.setCurrentStation(radio.getMaxStation());
+
+        radio.setToNextStation();
+
+        int expected = radio.getMinStation();
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void setToNextStationIfCurrentIsMax() {
+        Radio radio = new Radio(55);
+        radio.setCurrentStation(radio.getMaxStation());
+
+        radio.setToNextStation();
+
+        int expected = radio.getMinStation();
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void setToPrevStationIfCurrentIsNotMin() {
         Radio radio = new Radio();
         radio.setCurrentStation(6);
 
@@ -67,13 +113,26 @@ public class RadioTest {
     }
 
     @Test
-    public void setToPrevStationIfCurrentIs0() {
+    public void setToPrevStationIfCurrentIsMinWithDefoultCountStation() {
         Radio radio = new Radio();
-        radio.setCurrentStation(0);
+        radio.setCurrentStation(radio.getMinStation());
 
         radio.setToPrevStation();
 
-        int expected = 9;
+        int expected = radio.getMaxStation();
+        int actual = radio.getCurrentStation();
+
+        Assertions.assertEquals(expected, actual);
+    }
+
+    @Test
+    public void setToPrevStationIfCurrentIsMin() {
+        Radio radio = new Radio(47);
+        radio.setCurrentStation(radio.getMinStation());
+
+        radio.setToPrevStation();
+
+        int expected = radio.getMaxStation();
         int actual = radio.getCurrentStation();
 
         Assertions.assertEquals(expected, actual);
